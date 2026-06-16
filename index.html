@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMS — Ambulance Technician Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:#0D3B66;--primary-lt:#1A5276;--secondary:#1ABC9C;--accent:#E74C3C;
+  --bg:#EFF4F9;--card:#FFF;--text:#1C2833;--mid:#566573;--light:#AAB7B8;
+  --border:#D5D8DC;--success:#27AE60;--warn:#F39C12;--danger:#C0392B;
+  --shadow:0 2px 12px rgba(13,59,102,.10);--shadow-lg:0 8px 32px rgba(13,59,102,.16);
+  --r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* ── NAV ── */
+nav{background:var(--primary);position:sticky;top:0;z-index:1000;box-shadow:0 2px 16px rgba(0,0,0,.22)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer}
+.logo-cross{background:var(--secondary);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:800;color:#fff;flex-shrink:0}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;padding:8px 13px;border-radius:6px;font-size:.875rem;font-weight:500;transition:all .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.16);color:#fff}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;padding:4px;line-height:1}
+.mobile-nav{display:none;background:var(--primary);padding:.5rem 1.5rem 1rem}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;color:rgba(255,255,255,.85);text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.95rem;cursor:pointer}
+.mobile-nav a:last-child{border-bottom:none}
+
+/* ── SECTIONS ── */
+.section{display:none;min-height:calc(100vh - 62px)}
+.section.active{display:block}
+.container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-lt) 55%,#1A6B5A 100%);color:#fff;padding:5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;left:-40%;width:180%;height:180%;background:radial-gradient(circle,rgba(26,188,156,.12) 0%,transparent 60%)}
+.hero-content{position:relative;max-width:800px;margin:0 auto}
+.badge{display:inline-block;background:rgba(26,188,156,.2);border:1px solid rgba(26,188,156,.4);color:var(--secondary);padding:6px 16px;border-radius:100px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(1.9rem,5vw,3.4rem);font-weight:800;line-height:1.2;margin-bottom:1.25rem}
+.hero h1 span{color:var(--secondary)}
+.hero p{font-size:1.05rem;opacity:.85;margin-bottom:2.5rem;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+.hs-num{font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:800;color:var(--secondary)}
+.hs-lbl{font-size:.78rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
+
+/* ── SECTION HEADER ── */
+.sec-head{margin-bottom:2rem}
+.sec-head h2{font-family:'Montserrat',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--primary);margin-bottom:.4rem}
+.sec-head p{color:var(--mid);font-size:.95rem}
+.divider{width:48px;height:4px;background:var(--secondary);border-radius:2px;margin:.65rem 0 1rem}
+
+/* ── INFO CARDS ── */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;margin-top:1.5rem}
+.info-card{background:var(--card);border-radius:var(--r);padding:1.6rem;box-shadow:var(--shadow);border-left:4px solid var(--secondary);transition:transform .2s,box-shadow .2s}
+.info-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.info-card h3{font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:700;color:var(--primary);margin-bottom:.6rem}
+.info-card p{font-size:.875rem;color:var(--mid);line-height:1.65}
+
+/* ── ACCORDION ── */
+.accordion{display:flex;flex-direction:column;gap:.7rem}
+.acc-item{background:var(--card);border-radius:var(--rs);box-shadow:var(--shadow);overflow:hidden}
+.acc-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;cursor:pointer;user-select:none;transition:background .2s}
+.acc-header:hover{background:#F4F9FF}
+.acc-header.open{background:#EBF5FB}
+.acc-title{display:flex;align-items:center;gap:11px}
+.acc-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.acc-title h3{font-family:'Montserrat',sans-serif;font-size:.92rem;font-weight:700;color:var(--primary)}
+.acc-chev{color:var(--mid);transition:transform .3s;font-size:1rem}
+.acc-header.open .acc-chev{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 1.4rem 1.1rem;border-top:1px solid var(--border)}
+.acc-body.open{display:block}
+.scope-list{list-style:none;padding-top:.7rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.45rem}
+.scope-list li{display:flex;align-items:flex-start;gap:8px;font-size:.855rem;color:var(--text);padding:6px 9px;border-radius:6px;background:#F8F9FA}
+.scope-list li::before{content:'✓';color:var(--secondary);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* ── MEDICATIONS ── */
+.med-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5rem}
+.med-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.med-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.med-hdr{padding:1.15rem 1.4rem;color:#fff}
+.med-hdr h3{font-family:'Montserrat',sans-serif;font-size:.98rem;font-weight:700;margin-bottom:3px}
+.med-hdr .route{font-size:.76rem;opacity:.88;font-weight:500}
+.med-body{padding:1.15rem 1.4rem}
+.med-sec{margin-bottom:.9rem}
+.med-sec:last-child{margin-bottom:0}
+.med-sec-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--light);margin-bottom:.35rem}
+.med-sec p,.med-sec li{font-size:.855rem;color:var(--text);line-height:1.55}
+.med-sec ul{list-style:none;padding:0}
+.med-sec ul li{padding:2px 0 2px 12px;position:relative}
+.med-sec ul li::before{content:'•';position:absolute;left:0;color:var(--secondary)}
+.contra-box{background:#FEF0EF;border:1px solid #F5B7B1;border-radius:6px;padding:.5rem .75rem;font-size:.83rem;color:var(--danger);line-height:1.5}
+
+/* ── QUIZ ── */
+.quiz-wrap{max-width:780px;margin:0 auto}
+.qprogress{background:var(--card);border-radius:var(--r);padding:1.1rem 1.4rem;box-shadow:var(--shadow);margin-bottom:1.4rem;display:flex;align-items:center;gap:1rem}
+.qp-info{font-size:.855rem;color:var(--mid);white-space:nowrap}
+.pb-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.pb-fill{height:100%;background:linear-gradient(90deg,var(--secondary),var(--primary));border-radius:4px;transition:width .4s ease}
+.score-badge{background:var(--primary);color:#fff;padding:4px 12px;border-radius:100px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.qcard{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:1.8rem;margin-bottom:1.4rem}
+.qcat{display:inline-block;background:#EAF2FF;color:var(--primary);font-size:.73rem;font-weight:700;padding:4px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.9rem}
+.qscenario{background:#F0F9FF;border-left:4px solid var(--secondary);padding:.9rem 1.1rem;border-radius:0 8px 8px 0;margin-bottom:1.1rem;font-size:.875rem;color:var(--text);line-height:1.7}
+.qquestion{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:600;color:var(--primary);line-height:1.5;margin-bottom:1.3rem}
+.qoptions{display:flex;flex-direction:column;gap:.55rem}
+.qopt{display:flex;align-items:flex-start;gap:11px;padding:.9rem 1.1rem;border:2px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all .2s;text-align:left;background:transparent;width:100%;font-family:'Inter',sans-serif;font-size:.875rem;color:var(--text);line-height:1.5}
+.qopt:hover:not(:disabled){border-color:var(--primary);background:#F8FBFF}
+.qopt.correct{border-color:var(--success);background:#EAFAF1;color:#1E8449}
+.qopt.incorrect{border-color:var(--danger);background:#FDEDEC;color:var(--danger)}
+.qopt.reveal{border-color:var(--success);background:#EAFAF1;color:#1E8449}
+.opt-letter{width:28px;height:28px;border-radius:6px;background:var(--bg);color:var(--mid);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0}
+.qopt.correct .opt-letter{background:var(--success);color:#fff}
+.qopt.incorrect .opt-letter{background:var(--danger);color:#fff}
+.qopt.reveal .opt-letter{background:var(--success);color:#fff}
+.qexpl{background:#F0F9F5;border:1px solid #A9DFBF;border-radius:var(--rs);padding:.9rem 1.1rem;margin-top:.9rem;font-size:.855rem;color:#1E8449;display:none;line-height:1.6}
+.qexpl.show{display:block}
+.qnav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.btn{padding:10px 22px;border-radius:var(--rs);font-family:'Inter',sans-serif;font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s;border:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-lt);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.ans-status{font-size:.83rem}
+
+/* ── RESULT ── */
+.result-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:3rem 2rem;text-align:center}
+.res-icon{font-size:4rem;margin-bottom:.75rem}
+.res-pct{font-family:'Montserrat',sans-serif;font-size:3.5rem;font-weight:800;color:var(--primary);margin-bottom:.4rem}
+.res-lbl{font-size:1.05rem;color:var(--mid);margin-bottom:1.5rem}
+.res-breakdown{display:flex;justify-content:center;gap:2.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.rb-val{font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:700}
+.rb-lbl{font-size:.78rem;color:var(--mid);text-transform:uppercase;letter-spacing:.05em}
+
+/* ── FOOTER ── */
+footer{background:var(--primary);color:rgba(255,255,255,.55);text-align:center;padding:1.25rem;font-size:.78rem;margin-top:2.5rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .hero{padding:3rem 1.25rem}
+  .hero-stats{gap:1.5rem}
+  .med-grid{grid-template-columns:1fr}
+  .scope-list{grid-template-columns:1fr}
+  .qcard{padding:1.25rem}
+  .qscenario{font-size:.84rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="show('home')">
+      <div class="logo-cross">+</div>
+      AT Reference
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="show('home')" id="n-home" class="active">Overview</a></li>
+      <li><a onclick="show('scope')" id="n-scope">Scope of Practice</a></li>
+      <li><a onclick="show('meds')" id="n-meds">Medications</a></li>
+      <li><a onclick="show('quiz')" id="n-quiz">Scenarios & Quiz</a></li>
+    </ul>
+    <button class="hamburger" id="hbg" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mnav">
+    <a onclick="show('home');toggleMenu()">Overview</a>
+    <a onclick="show('scope');toggleMenu()">Scope of Practice</a>
+    <a onclick="show('meds');toggleMenu()">Medications</a>
+    <a onclick="show('quiz');toggleMenu()">Scenarios & Quiz</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="section active" id="s-home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="badge">EMS Training Reference</div>
+      <h1>Ambulance Technician<br><span>Scope of Practice</span></h1>
+      <p>A comprehensive reference guide for Ambulance Technician (AT) practitioners — covering full scope of practice, the AT drug formulary, and interactive clinical scenarios to sharpen your decision-making.</p>
+      <div class="hero-stats">
+        <div><div class="hs-num">17</div><div class="hs-lbl">Practice Categories</div></div>
+        <div><div class="hs-num">11</div><div class="hs-lbl">Medications</div></div>
+        <div><div class="hs-num">12</div><div class="hs-lbl">Quiz Scenarios</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="sec-head">
+      <h2>What is an Ambulance Technician?</h2>
+      <div class="divider"></div>
+      <p>Ambulance Technicians (ATs) are frontline emergency care providers working within the EMS system. They deliver evidence-based pre-hospital care across a wide spectrum of medical, traumatic, obstetric, paediatric, and special-needs emergencies — operating within a nationally defined scope of practice.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><h3>🏥 Patient Care</h3><p>ATs assess, manage, and transport patients experiencing medical and traumatic emergencies — from cardiac events to obstetric emergencies, stroke, and paediatric care.</p></div>
+      <div class="info-card"><h3>🚑 Scene Management</h3><p>Beyond patient care, ATs manage complex scenes including HAZMAT incidents, major incident responses, crime scenes, and mass casualty events using structured protocols.</p></div>
+      <div class="info-card"><h3>💊 Drug Formulary</h3><p>ATs hold a defined drug formulary covering anaphylaxis, hypoglycaemia, cardiac emergencies, opioid overdose, respiratory emergencies, pain, and poisoning.</p></div>
+      <div class="info-card"><h3>📋 Documentation & Ethics</h3><p>Accurate documentation, medical ethics, emergency law, and professional radio communication are core AT competencies ensuring safe, accountable care.</p></div>
+      <div class="info-card"><h3>✈️ Special Operations</h3><p>ATs may be trained in aviation medicine, water rescue (dry/standing), HAZMAT decontamination, and helicopter/fixed-wing coordination for complex rescue operations.</p></div>
+      <div class="info-card"><h3>👶 Obstetrics & Paediatrics</h3><p>ATs are trained for normal deliveries, neonatal resuscitation (basic), and the full spectrum of paediatric emergencies — from neonate to geriatric patient.</p></div>
+    </div>
+  </div>
+  <footer>© 2026 AT Reference Guide &nbsp;|&nbsp; For educational purposes only. Always follow your local clinical protocols.</footer>
+</div>
+
+<!-- SCOPE -->
+<div class="section" id="s-scope">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Scope of Practice</h2>
+      <div class="divider"></div>
+      <p>Click any category to expand the full list of competencies within that area of practice.</p>
+    </div>
+    <div class="accordion" id="accordion"></div>
+  </div>
+  <footer>© 2026 AT Reference Guide &nbsp;|&nbsp; For educational purposes only.</footer>
+</div>
+
+<!-- MEDS -->
+<div class="section" id="s-meds">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Drug Formulary</h2>
+      <div class="divider"></div>
+      <p>All medications within the Ambulance Technician scope of practice — including route of administration, health conditions treated, mechanism of action, dosing, and contraindications.</p>
+    </div>
+    <div class="med-grid" id="med-grid"></div>
+  </div>
+  <footer>© 2026 AT Reference Guide &nbsp;|&nbsp; For educational purposes only.</footer>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="s-quiz">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Clinical Scenarios & Quiz</h2>
+      <div class="divider"></div>
+      <p>Real-world scenarios to test your clinical decision-making. Select the best answer — then read the explanation to reinforce your understanding.</p>
+    </div>
+    <div class="quiz-wrap">
+      <div class="qprogress">
+        <span class="qp-info" id="qpinfo">Question 1 of 12</span>
+        <div class="pb-track"><div class="pb-fill" id="pb" style="width:0%"></div></div>
+        <span class="score-badge" id="scorebadge">Score: 0</span>
+      </div>
+      <div id="quiz-area"></div>
+    </div>
+  </div>
+  <footer>© 2026 AT Reference Guide &nbsp;|&nbsp; For educational purposes only.</footer>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// DATA — SCOPE
+// ═══════════════════════════════════
+const scopeData = [
+  { title:"Ambulance Operations", icon:"🚑", color:"#1A5276",
+    items:["History & Development of EMS","Medical Ethics","Emergency Medicine & the Law","Procedure with Dead Bodies","Documentation","Communication & Radio Procedure","Emergency Vehicle Operation & Driving","Major Incident & Special Operations","Stress Management Techniques"] },
+  { title:"Scene Assessment", icon:"🔍", color:"#117A65",
+    items:["PPE","Safe & Unsafe Environment Awareness","Risk Management","Crime Scene Management"] },
+  { title:"Patient Assessment", icon:"📋", color:"#6C3483",
+    items:["History Taking","Secondary Survey","Rapid Trauma Assessment","Vital Signs: Heart Rate, Blood Pressure, Capillary Refill Time, Respirations, Pulse Oximetry, AVPU, Blood Glucose Level, Pupils, Body Temperature, Pain Score, and Skin"] },
+  { title:"Examinations", icon:"🩺", color:"#1A5276",
+    items:["Central Nervous System","Respiratory System","Cardiovascular System","Gastrointestinal System","Genitourinary System ⚠ No Vaginal Examination permitted","Integumentary System","Musculoskeletal System","Endocrine System"] },
+  { title:"Anatomy & Physiology", icon:"🧬", color:"#784212",
+    items:["Cellular Level (Introductory level only)","Pharmacology (Introductory level only)"] },
+  { title:"Airway & Breathing", icon:"💨", color:"#0E6251",
+    items:["Manual Airway Procedures","OPA / NPA","Suctioning","Finger Sweep","Chest Thrusts","Abdominal Thrusts","Back Slaps","Oxygen Administration","Basic Life Support & CPR","Mechanical CPR"] },
+  { title:"Advanced Cardiac Life Support", icon:"❤️", color:"#922B21",
+    items:["Automated External Defibrillation (AED)","Application of ECG Leads"] },
+  { title:"Circulation", icon:"🩸", color:"#C0392B",
+    items:["Patient Positioning","Control of External Bleeding"] },
+  { title:"Wound Care", icon:"🩹", color:"#D35400",
+    items:["Direct Pressure, Pressure Points, and Elevation","Haemostatic Agents (Topical)","Tourniquet","Stabilisation of Impaled Objects","Cleaning and Dressing","Splinting","Burn Care","Eyes","Amputation and Evisceration"] },
+  { title:"MSS, Spinal Trauma & Immobilisation", icon:"🦴", color:"#616A6B",
+    items:["Assessment & Recognition","Airway Management (Basic level only)","Cervical Collar","Extrication & Immobilisation Devices","Stretchers & Scoops, Vacuum Mattress, Trauma Board, Combi Stretchers, and Basket Stretcher","Recognition of Fractures and Soft Tissue Injuries","Traction Splinting and Standard Splinting","Realignment of Displaced Fractures"] },
+  { title:"Medical Emergencies", icon:"🏥", color:"#1A5276",
+    items:["Unconscious Patients","Poisoning: Ingestion, Injection, Inhalation, and Absorption","Cerebral Vascular Accident (Stroke)","Acute Coronary Syndromes","Anaphylaxis","Heat & Cold Emergencies","Respiratory Emergencies"] },
+  { title:"Obstetrics & Gynaecology", icon:"🤱", color:"#6C3483",
+    items:["Normal Delivery","Clamping & Cord Cutting","Delivery of Placenta (Only if spontaneous)","Analgesia in Labour (Entonox only)","Neonatal Resuscitation (Basic level only)","Management of Prolapsed Cord","Antenatal and Post Natal Examination ⚠ No Vaginal Examination permitted","Transportation of Pregnant Mother, Neonate, and Mother Post-Delivery"] },
+  { title:"Paediatrics", icon:"👶", color:"#1E8449",
+    items:["Airway Emergencies & Management","Paediatric Trauma & Injury Prevention","Paediatric Medical Emergencies","Child Abuse and Psychological Problems"] },
+  { title:"Special Needs & Patients", icon:"♿", color:"#117A65",
+    items:["Recognition and Communication","Psychiatric Emergencies: Recognition, Safety, Laws, and Transport","Geriatrics: Psychosocial problems, Common Medical Conditions, Falls, and Common Injuries"] },
+  { title:"Crisis Intervention & Patient Movement", icon:"🚨", color:"#922B21",
+    items:["Death, Grief & Bereavement","Critical Incident Stress Debriefing","All Devices Suited For Patient Movement","Patient Lifting & Carrying (including load lifting and emergency techniques)"] },
+  { title:"Hazardous Materials & Rescue", icon:"☢️", color:"#784212",
+    items:["HAZMAT Incident Recognition, Approach, and Decontamination","Evacuation Procedures","Motor Vehicle Entrapment, Industrial Rescue Situations, and Patient Access","Scene Safety Stabilisation, Basic Fire Fighting, and Fire Prevention","Extrication or Removal Techniques and Medical Rescue Equipment","Water Rescue & Immobilisation (Dry/Standing only, if trained)"] },
+  { title:"Aviation Medicine & Infectious Diseases", icon:"✈️", color:"#1A5276",
+    items:["Terrain Preparation (Helicopter)","Aircraft Approach (Rotor + Fixed Wing)","Recognition & Classes of Infectious Diseases","Precautions and Disinfection Procedures"] }
+];
+
+// ═══════════════════════════════════
+// DATA — MEDICATIONS
+// ═══════════════════════════════════
+const medData = [
+  { name:"Adrenaline (Epinephrine)", generic:"Adrenaline / Epinephrine", route:"SC / IM — Anaphylaxis (NCP)", color:"#C0392B",
+    indications:"Anaphylaxis, Anaphylactic Shock",
+    conditions:["Anaphylaxis — severe life-threatening allergic reaction","Anaphylactic shock with cardiovascular collapse","Severe bronchospasm associated with anaphylaxis"],
+    mechanism:"Alpha-1 agonism causes vasoconstriction, raising BP and reducing mucosal oedema. Beta-1 increases heart rate & contractility. Beta-2 causes bronchodilation. Rapidly reverses laryngeal oedema.",
+    dose:"Adult: 0.5 mg IM mid-outer thigh. Paediatric: weight-based. Repeat at 5 min if no improvement.",
+    contra:"No absolute contraindications in confirmed anaphylaxis." },
+  { name:"Activated Charcoal", generic:"Activated Charcoal", route:"Oral (slurry)", color:"#2C3E50",
+    indications:"Oral Poisoning / Drug Overdose",
+    conditions:["Oral ingestion of medications (paracetamol, aspirin overdose)","Ingestion of certain toxins and poisons within 1–2 hours","Drug overdose — tablets, capsules ingested recently"],
+    mechanism:"Adsorbs (binds) toxic substances in the GI tract via Van der Waals forces, preventing systemic absorption.",
+    dose:"Adult: 50 g oral in water (slurry). Paediatric: 1 g/kg. Most effective within 1–2 hours of ingestion.",
+    contra:"Altered/reduced GCS, unprotected airway, vomiting, corrosive or hydrocarbon ingestion." },
+  { name:"Aspirin", generic:"Acetylsalicylic Acid (ASA)", route:"PO (Oral, chewed) — ACS / AMI (NCP)", color:"#1A5276",
+    indications:"Acute Coronary Syndrome (ACS), Acute Myocardial Infarction (AMI)",
+    conditions:["Acute Myocardial Infarction (Heart Attack)","Acute Coronary Syndrome (ACS)","Unstable Angina"],
+    mechanism:"Irreversibly inhibits COX-1 enzyme, blocking thromboxane A2 synthesis and platelet aggregation — preventing further coronary thrombus formation.",
+    dose:"300 mg PO — instruct patient to CHEW (not swallow whole). Onset ~15–30 min.",
+    contra:"Known allergy to aspirin/NSAIDs, active GI bleeding, haemophilia, age <16 (Reye's syndrome risk), severe renal failure." },
+  { name:"Entonox", generic:"Nitrous Oxide 50% / Oxygen 50%", route:"Inhalation — self-administered", color:"#117A65",
+    indications:"Pain Relief, Labour Analgesia",
+    conditions:["Labour pain / childbirth analgesia","Trauma pain — fractures, burns, lacerations","Procedural pain during splinting or extrication","Moderate acute pain in medical/traumatic emergencies"],
+    mechanism:"Nitrous oxide produces analgesia via NMDA receptor antagonism and endogenous opioid release. Onset within 30–60 seconds. Short duration — wears off rapidly on stopping.",
+    dose:"Self-administered via mouthpiece or mask. Patient inhales deeply before onset of pain. Patient must hold mask (safety mechanism).",
+    contra:"Impaired consciousness, pneumothorax, decompression sickness, bowel obstruction, head injury, first trimester pregnancy." },
+  { name:"EpiPen", generic:"Adrenaline Auto-Injector", route:"IM — mid-outer thigh (auto-injector)", color:"#922B21",
+    indications:"Anaphylaxis (auto-injector format)",
+    conditions:["Anaphylaxis from insect stings, food, or drug allergy","Severe allergic reactions with systemic involvement — urticaria, angioedema, bronchospasm, hypotension"],
+    mechanism:"Same pharmacology as adrenaline — alpha/beta adrenergic agonist. Spring-driven pre-loaded injector for rapid, reliable deployment in emergencies.",
+    dose:"EpiPen (adult): 0.3 mg (300 mcg). EpiPen Jr (paediatric): 0.15 mg. Inject mid-outer thigh, hold 10 seconds. Can be given through clothing.",
+    contra:"No absolute contraindications in confirmed anaphylaxis." },
+  { name:"Glucose", generic:"Dextrose / Oral Glucose Gel", route:"Oral Gel / Powder", color:"#D4AC0D",
+    indications:"Hypoglycaemia",
+    conditions:["Hypoglycaemia — BGL < 4 mmol/L with symptoms (confusion, diaphoresis, weakness)","Hypoglycaemic semi-consciousness with intact airway and gag reflex","Insulin-dependent diabetics with altered mental status"],
+    mechanism:"Rapidly absorbed monosaccharide that directly elevates blood glucose concentration. Oral route suitable when patient can swallow safely.",
+    dose:"15–20 g oral glucose gel or equivalent. Reassess BGL after 15 minutes. Repeat if BGL remains <4 mmol/L or symptoms persist.",
+    contra:"Unconscious patient, unprotected airway, inability to swallow safely." },
+  { name:"Glyceryl Trinitrate (GTN)", generic:"Nitroglycerine", route:"Sublingual (SL) — spray or tablet", color:"#1A5276",
+    indications:"Angina, Acute Myocardial Infarction, ACS",
+    conditions:["Angina pectoris (stable & unstable)","Acute Myocardial Infarction (AMI)","Acute Coronary Syndrome (ACS)","Acute Left Ventricular Failure with pulmonary oedema"],
+    mechanism:"Releases nitric oxide → venous and arterial vasodilation → reduces cardiac preload and afterload → decreases myocardial O₂ demand and dilates coronary arteries.",
+    dose:"0.4–0.8 mg SL (1–2 sprays or 1 tablet). Repeat every 5 min — up to 3 doses. Monitor BP before each dose.",
+    contra:"SBP < 90 mmHg, RV/inferior STEMI, PDE5 inhibitor use within 24–48 h (e.g. sildenafil/Viagra), severe aortic stenosis, hypotension." },
+  { name:"Naloxone", generic:"Naloxone Hydrochloride", route:"Intranasal (IN)", color:"#6C3483",
+    indications:"Opioid Overdose / Opioid Toxicity",
+    conditions:["Opioid overdose — heroin, morphine, codeine, fentanyl, oxycodone","Respiratory depression from opioid toxicity","Unconscious patient with pin-point pupils and suspected opioid use"],
+    mechanism:"Competitive opioid receptor antagonist (mu, kappa, delta receptors). Rapidly displaces opioids and reverses CNS and respiratory depression. Onset 2–5 min IN.",
+    dose:"1–2 mg IN via nasal atomiser (0.5–1 mg per nostril). Repeat every 2–3 min as needed. Max total ~10 mg. Monitor for re-narcotisation.",
+    contra:"Known hypersensitivity to naloxone (rare). Use cautiously in opioid-dependent patients — may precipitate acute withdrawal." },
+  { name:"Oxygen (O₂)", generic:"Medical Oxygen", route:"Inhalation — mask / nasal cannula", color:"#1E8449",
+    indications:"Hypoxia, Respiratory Distress, Cardiac Arrest, CO Poisoning",
+    conditions:["Hypoxia — SpO₂ < 94%","Respiratory emergencies — asthma, COPD, pneumonia","Cardiac arrest and post-ROSC care","Carbon monoxide poisoning (100% O₂ regardless of SpO₂)","Trauma with haemorrhage","Anaphylaxis","Stroke — maintain SpO₂ ≥ 94%"],
+    mechanism:"Increases alveolar and arterial partial pressure of oxygen, directly improving tissue oxygenation and O₂ delivery.",
+    dose:"High-flow: 10–15 L/min via NRB mask (target SpO₂ 94–98%). COPD: titrate to 88–92%. CO poisoning: 100% via NRB regardless of SpO₂ reading.",
+    contra:"No absolute contraindications. Titrate carefully in COPD to avoid blunting hypoxic drive. Avoid hyperoxia post cardiac arrest." },
+  { name:"Paracetamol", generic:"Acetaminophen", route:"PO (Oral) — NCP only", color:"#0E6251",
+    indications:"Pain, Fever",
+    conditions:["Mild to moderate pain — trauma, headache, musculoskeletal","Fever (pyrexia)","Post-procedural pain management","Pain in pregnancy (preferred over NSAIDs)"],
+    mechanism:"Centrally-acting analgesic and antipyretic. Inhibits prostaglandin synthesis in the CNS. No significant peripheral anti-inflammatory effect at standard doses.",
+    dose:"Adult: 500 mg–1 g PO every 4–6 hours. Max 4 g/24 h. Paediatric: 15 mg/kg. Reduce dose in liver disease or low body weight.",
+    contra:"Known hepatic impairment, paracetamol allergy, severe malnutrition. Hepatotoxic in overdose — key indication for Activated Charcoal." },
+  { name:"Salbutamol", generic:"Albuterol", route:"Nebulised (via O₂-driven nebuliser) — NCP only", color:"#1A5276",
+    indications:"Bronchospasm, Asthma, COPD Exacerbation",
+    conditions:["Acute asthma exacerbation","COPD exacerbation with bronchospasm","Anaphylaxis with significant bronchospasm","Exercise-induced bronchospasm","Respiratory distress caused by bronchospasm of any cause"],
+    mechanism:"Selective Beta-2 adrenergic receptor agonist. Causes bronchial smooth muscle relaxation and bronchodilation. Onset 3–5 min, peak effect 15–20 min.",
+    dose:"2.5–5 mg nebulised in 2.5–3 mL normal saline over 5–10 min. Drive nebuliser with O₂ at 6–8 L/min. May repeat per NCP.",
+    contra:"Known hypersensitivity to salbutamol. Caution in tachyarrhythmias. Monitor HR and SpO₂ throughout." }
+];
+
+// ═══════════════════════════════════
+// DATA — QUIZ
+// ═══════════════════════════════════
+const quizData = [
+  { cat:"Anaphylaxis",
+    scenario:"You respond to a 28-year-old male stung by a bee 10 minutes ago. He has generalised urticaria, lip and tongue angioedema, audible stridor, and his BP is 76/40 mmHg. SpO₂ 90% on air. He is distressed and anxious.",
+    q:"What is your MOST IMMEDIATE priority medication for this patient?",
+    opts:["Glyceryl Trinitrate 0.4 mg SL","Adrenaline 0.5 mg IM into the mid-outer thigh","Salbutamol 5 mg via nebuliser","Aspirin 300 mg PO"],
+    ans:1, expl:"This is anaphylaxis with airway compromise (stridor, angioedema) and haemodynamic shock. <strong>Adrenaline IM is the first-line treatment</strong> — it reverses bronchoconstriction (Beta-2), reduces laryngeal oedema and restores BP (Alpha-1 vasoconstriction). GTN and Aspirin are for cardiac conditions. Salbutamol alone is insufficient for anaphylaxis and does not address the cardiovascular collapse." },
+
+  { cat:"Acute Coronary Syndrome",
+    scenario:"A 62-year-old female has sudden-onset crushing central chest pain radiating to her left arm and jaw for 40 minutes. She is diaphoretic, nauseous, and pale. BP is 138/86 mmHg, HR 98 bpm. No known drug allergies. No history of PDE5 inhibitor use.",
+    q:"Which combination of medications is most appropriate for suspected STEMI?",
+    opts:["Entonox + Paracetamol 1 g PO","Aspirin 300 mg PO (chewed) + GTN 0.4 mg SL","Naloxone IN + Oxygen via NRB mask","Salbutamol 2.5 mg nebulised + Aspirin 300 mg PO"],
+    ans:1, expl:"<strong>Aspirin 300 mg chewed</strong> inhibits platelet aggregation — give ASAP in suspected ACS. <strong>GTN SL</strong> reduces myocardial oxygen demand via vasodilation. BP is 138/86 so GTN is not contraindicated. Entonox may supplement pain relief but Aspirin + GTN address the underlying pathophysiology. Salbutamol has no role in ACS." },
+
+  { cat:"Opioid Overdose",
+    scenario:"A 35-year-old male is found unresponsive by a friend. He has pin-point pupils, a respiratory rate of 4 breaths/min, central cyanosis, and a GCS of 5. His friend confirms recent heroin use.",
+    q:"What is the MOST appropriate medication to administer?",
+    opts:["Glucose 15 g oral gel","Activated Charcoal 50 g oral","Naloxone 1–2 mg Intranasal","Adrenaline 0.5 mg IM"],
+    ans:2, expl:"Classic <strong>opioid toxidrome</strong>: decreased GCS, pin-point (miotic) pupils, respiratory depression. <strong>Naloxone IN</strong> is correct — it competitively reverses opioid receptor binding. Note: Activated Charcoal is for oral ingestion only, not IV/SC drug use. Glucose treats hypoglycaemia. Adrenaline is for anaphylaxis/cardiac arrest." },
+
+  { cat:"Hypoglycaemia",
+    scenario:"A 54-year-old type 1 diabetic is found confused and diaphoretic by her husband. She responds to voice (AVPU = V). BGL is 1.9 mmol/L. She can follow commands and her gag reflex is intact.",
+    q:"What is the MOST appropriate immediate management?",
+    opts:["Administer Naloxone IN — confusion may be opioid-related","Give Oral Glucose Gel 15–20 g and reassess BGL in 15 minutes","Administer Aspirin 300 mg PO","Place in recovery position and transport without treatment"],
+    ans:1, expl:"BGL of 1.9 mmol/L with symptoms (confusion, diaphoresis) is <strong>symptomatic hypoglycaemia</strong>. The patient is conscious with intact airway — <strong>oral glucose is the correct route</strong>. Reassess BGL at 15 minutes. Transporting without treating is incorrect — prolonged hypoglycaemia causes irreversible neurological damage." },
+
+  { cat:"Respiratory Emergency",
+    scenario:"A 22-year-old asthmatic male is in moderate-to-severe respiratory distress. He uses accessory muscles, has widespread bilateral expiratory wheeze, SpO₂ 87% on air, and can only speak in 3–4 word sentences. His own puffer has provided no relief.",
+    q:"What is the MOST appropriate pharmacological management?",
+    opts:["Entonox via mask only — the oxygen component will provide some relief","Salbutamol 5 mg nebulised driven by Oxygen at 6–8 L/min","Activated Charcoal 50 g oral","GTN 0.4 mg SL to reduce pulmonary oedema"],
+    ans:1, expl:"<strong>Acute severe asthma</strong> (SpO₂ 87%, accessory muscles, poor response to own inhaler). <strong>Salbutamol 5 mg nebulised</strong> provides targeted bronchodilation. Drive with O₂ at 6–8 L/min to simultaneously treat hypoxia. Entonox is contraindicated in severe asthma — can worsen air trapping. GTN and Activated Charcoal have no role here." },
+
+  { cat:"Scene Assessment",
+    scenario:"You arrive at a domestic disturbance call. Police are not yet on scene. A neighbour states someone is injured inside. You can hear raised voices and sounds of an ongoing physical altercation.",
+    q:"What is the MOST appropriate IMMEDIATE action?",
+    opts:["Enter immediately — a medical emergency overrides scene safety considerations","Stage at a safe distance and wait for police to make the scene safe before entering","Call out to the patient through the door while entering","Request a supervisor to decide before any further action"],
+    ans:1, expl:"<strong>Scene safety always comes first.</strong> An ambulance crew cannot help any patient if they become casualties themselves. Stage at a safe distance, request law enforcement, and only enter once the scene is confirmed safe. This is a non-negotiable principle of EMS scene management — no patient contact until safe to do so." },
+
+  { cat:"Obstetrics",
+    scenario:"You respond to a 34-year-old female at 39 weeks gestation. Contractions are 2 minutes apart, 60 seconds duration. Crowning is visible on examination. She is requesting pain relief urgently.",
+    q:"Which analgesic is within the Ambulance Technician scope of practice for labour?",
+    opts:["Paracetamol IV infusion","Morphine IM (1:1 with midazolam)","Entonox (N₂O 50% / O₂ 50%) via self-held mask","Aspirin 300 mg PO"],
+    ans:2, expl:"<strong>Entonox is the ONLY analgesic within AT scope of practice for labour analgesia.</strong> It is self-administered — the patient holds the mask (built-in safety mechanism — if too drowsy, mask drops away). Morphine is outside AT scope. Aspirin is contraindicated in labour. IV Paracetamol requires ICP/advanced scope." },
+
+  { cat:"Poisoning",
+    scenario:"A 19-year-old female has deliberately ingested 30 × 500 mg paracetamol tablets (15 g total) approximately 45 minutes ago. She is fully alert (GCS 15), has not vomited, her airway is intact, and she is cooperative.",
+    q:"Which medication should be administered in this situation?",
+    opts:["Naloxone 1 mg IN — paracetamol causes opioid-like CNS depression","Aspirin 300 mg PO to reduce hepatic inflammation","Activated Charcoal 50 g oral","Adrenaline 0.5 mg IM to prevent hepatic failure"],
+    ans:2, expl:"<strong>Activated Charcoal</strong> adsorbs paracetamol in the GI tract and is most effective within 1–2 hours of ingestion. This patient ingested 45 minutes ago — still within the window. Patient is alert with intact airway, making oral administration safe. Naloxone, Aspirin, and Adrenaline have no role in paracetamol overdose management." },
+
+  { cat:"Vital Signs & GCS",
+    scenario:"You assess a trauma patient following an MVA. He opens his eyes only to pain, makes incomprehensible groaning sounds, and shows abnormal flexion (decorticate posturing) to a central pain stimulus.",
+    q:"What is this patient's Glasgow Coma Scale (GCS) score?",
+    opts:["GCS 7 (E2 V2 M3)","GCS 9 (E3 V2 M4)","GCS 5 (E1 V1 M3)","GCS 11 (E3 V3 M5)"],
+    ans:0, expl:"Eyes to pain = <strong>E2</strong>. Incomprehensible sounds = <strong>V2</strong>. Abnormal flexion (decorticate) = <strong>M3</strong>. <strong>Total: GCS 7.</strong> GCS ≤ 8 indicates severe brain injury with an unprotected airway — immediate airway management is a priority. These patients are at risk of aspiration." },
+
+  { cat:"Wound Care",
+    scenario:"A 40-year-old construction worker has a deep laceration to the right forearm from a circular saw. Bright red blood is spurting rhythmically with each heartbeat. Multiple dressings are soaked through after 10 continuous minutes of direct pressure with no reduction in bleeding.",
+    q:"What is the MOST appropriate next intervention?",
+    opts:["Elevate the arm and continue direct pressure for a further 10 minutes","Apply a haemostatic agent and apply a tourniquet proximal to the wound","Administer Entonox and continue pressure dressings","Transport without further intervention — bleeding will self-tamponade in transit"],
+    ans:1, expl:"<strong>Arterial bleeding unresponsive to 10 minutes of direct pressure</strong> requires a tourniquet. Apply 5–8 cm proximal to the wound. Haemostatic agents may be packed into the wound prior to tourniquet placement. <strong>Document exact time of tourniquet application.</strong> This is Class III/IV haemorrhage — delay is fatal. Do not delay for transport alone." },
+
+  { cat:"Carbon Monoxide",
+    scenario:"You respond to a house fire. A 30-year-old male was rescued from a smoke-filled room. He has a headache, is confused, and his nail-bed colour appears cherry-red. His pulse oximeter reads SpO₂ 99% on air.",
+    q:"What is the MOST appropriate oxygen therapy for this patient?",
+    opts:["No oxygen — SpO₂ 99% confirms adequate oxygenation","2 L/min via nasal cannula to avoid oxygen toxicity","100% Oxygen via Non-Rebreather Mask at 15 L/min","Entonox via mask to manage the headache"],
+    ans:2, expl:"<strong>Pulse oximetry is unreliable in CO poisoning</strong> — CO binds haemoglobin with 240× the affinity of O₂, giving falsely normal SpO₂ readings. <strong>100% O₂ via NRB mask is mandatory</strong> regardless of SpO₂, as it accelerates CO dissociation from haemoglobin (half-life reduced from ~5 hours to 60–90 min). Entonox contains N₂O and must not replace O₂ therapy." },
+
+  { cat:"GTN Contraindications",
+    scenario:"A 70-year-old male has crushing central chest pain for 25 minutes. BP is 82/48 mmHg, HR 114 bpm. ECG leads show inferior ST elevation. He confirms he took sildenafil (Viagra) this morning.",
+    q:"Regarding GTN administration, which statement is CORRECT?",
+    opts:["Administer GTN 0.4 mg SL — chest pain always overrides GTN contraindications","GTN is contraindicated due to hypotension AND recent PDE5 inhibitor use","Give GTN at half dose (0.2 mg SL) to partially compensate for the low BP","Administer GTN and lay the patient flat to counteract expected hypotension"],
+    ans:1, expl:"<strong>GTN has TWO absolute contraindications present here:</strong> (1) SBP 82 mmHg — GTN causes vasodilation which will worsen hypotension and may cause cardiovascular collapse; (2) <strong>PDE5 inhibitor (sildenafil) within 24 h</strong> — combined vasodilation causes profound, potentially fatal hypotension. No 'reduced dose' option is acceptable. Administer <strong>Aspirin 300 mg PO</strong> and transport urgently — do not give GTN." }
+];
+
+// ═══════════════════════════════════
+// ACCORDION RENDER
+// ═══════════════════════════════════
+function renderScope(){
+  const c=document.getElementById('accordion');
+  c.innerHTML='';
+  scopeData.forEach((cat,i)=>{
+    const d=document.createElement('div');
+    d.className='acc-item';
+    d.innerHTML=`
+      <div class="acc-header" onclick="toggleAcc(${i})" id="ah${i}">
+        <div class="acc-title">
+          <div class="acc-icon" style="background:${cat.color}22;color:${cat.color}">${cat.icon}</div>
+          <h3>${cat.title}</h3>
+        </div>
+        <span class="acc-chev">▾</span>
+      </div>
+      <div class="acc-body" id="ab${i}">
+        <ul class="scope-list">${cat.items.map(it=>`<li>${it}</li>`).join('')}</ul>
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+function toggleAcc(i){
+  const h=document.getElementById('ah'+i),b=document.getElementById('ab'+i);
+  const wasOpen=b.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.acc-header').forEach(x=>x.classList.remove('open'));
+  if(!wasOpen){b.classList.add('open');h.classList.add('open');}
+}
+
+// ═══════════════════════════════════
+// MEDICATIONS RENDER
+// ═══════════════════════════════════
+function renderMeds(){
+  const c=document.getElementById('med-grid');
+  c.innerHTML='';
+  medData.forEach(m=>{
+    const d=document.createElement('div');
+    d.className='med-card';
+    d.innerHTML=`
+      <div class="med-hdr" style="background:linear-gradient(135deg,${m.color},${m.color}CC)">
+        <h3>${m.name}</h3>
+        <div class="route">💊 ${m.route}</div>
+      </div>
+      <div class="med-body">
+        <div class="med-sec"><div class="med-sec-title">Primary Indications</div><p>${m.indications}</p></div>
+        <div class="med-sec"><div class="med-sec-title">Health Conditions Treated</div><ul>${m.conditions.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+        <div class="med-sec"><div class="med-sec-title">Mechanism of Action</div><p>${m.mechanism}</p></div>
+        <div class="med-sec"><div class="med-sec-title">Dose & Administration</div><p>${m.dose}</p></div>
+        <div class="med-sec"><div class="med-sec-title">⚠ Contraindications</div><div class="contra-box">${m.contra}</div></div>
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+// ═══════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════
+let cQ=0,score=0,answered=false;
+
+function renderQuiz(){
+  if(cQ>=quizData.length){showResult();return;}
+  const q=quizData[cQ];
+  const pct=Math.round(cQ/quizData.length*100);
+  document.getElementById('qpinfo').textContent=`Question ${cQ+1} of ${quizData.length}`;
+  document.getElementById('pb').style.width=pct+'%';
+  document.getElementById('scorebadge').textContent=`Score: ${score}`;
+
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="qcard">
+      <div class="qcat">${q.cat}</div>
+      <div class="qscenario">${q.scenario}</div>
+      <div class="qquestion">${q.q}</div>
+      <div class="qoptions" id="qopts">
+        ${q.opts.map((o,i)=>`
+          <button class="qopt" onclick="pick(${i})" id="o${i}">
+            <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+            <span>${o}</span>
+          </button>`).join('')}
+      </div>
+      <div class="qexpl" id="qexpl"><strong>📋 Explanation:</strong><br><br>${q.expl}</div>
+    </div>
+    <div class="qnav">
+      <div class="ans-status" id="astatus"></div>
+      <button class="btn btn-primary" id="nxtbtn" onclick="nextQ()" disabled>
+        ${cQ===quizData.length-1?'See Results →':'Next Question →'}
+      </button>
+    </div>`;
+  answered=false;
+}
+
+function pick(chosen){
+  if(answered)return;
+  answered=true;
+  const q=quizData[cQ];
+  const ok=chosen===q.ans;
+  if(ok)score++;
+  q.opts.forEach((_,i)=>{
+    const b=document.getElementById('o'+i);
+    b.disabled=true;
+    if(i===q.ans)b.classList.add('reveal');
+    if(i===chosen&&!ok)b.classList.add('incorrect');
+  });
+  document.getElementById('qexpl').classList.add('show');
+  document.getElementById('nxtbtn').disabled=false;
+  document.getElementById('scorebadge').textContent=`Score: ${score}`;
+  const s=document.getElementById('astatus');
+  s.innerHTML=ok
+    ?'<span style="color:var(--success);font-weight:600">✓ Correct!</span>'
+    :'<span style="color:var(--danger);font-weight:600">✗ Incorrect — see explanation below</span>';
+}
+
+function nextQ(){cQ++;renderQuiz();}
+
+function showResult(){
+  const pct=Math.round(score/quizData.length*100);
+  let icon,grade;
+  if(pct>=90){icon='🏆';grade='Outstanding Clinical Thinking!';}
+  else if(pct>=75){icon='🎯';grade='Well Done — Strong Foundation!';}
+  else if(pct>=60){icon='📚';grade='Good Effort — Review the Explanations';}
+  else{icon='💪';grade='Keep Studying — You\'ve Got This!';}
+  document.getElementById('pb').style.width='100%';
+  document.getElementById('qpinfo').textContent='Quiz Complete';
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="result-card">
+      <div class="res-icon">${icon}</div>
+      <div class="res-pct">${pct}%</div>
+      <div class="res-lbl">${grade}</div>
+      <div class="res-breakdown">
+        <div><div class="rb-val" style="color:var(--success)">${score}</div><div class="rb-lbl">Correct</div></div>
+        <div><div class="rb-val" style="color:var(--danger)">${quizData.length-score}</div><div class="rb-lbl">Incorrect</div></div>
+        <div><div class="rb-val" style="color:var(--primary)">${quizData.length}</div><div class="rb-lbl">Total</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="restartQuiz()">🔄 Restart Quiz</button>
+    </div>`;
+}
+
+function restartQuiz(){cQ=0;score=0;answered=false;renderQuiz();}
+
+// ═══════════════════════════════════
+// NAV
+// ═══════════════════════════════════
+const sectionMap={home:'s-home',scope:'s-scope',meds:'s-meds',quiz:'s-quiz'};
+const navMap={home:'n-home',scope:'n-scope',meds:'n-meds',quiz:'n-quiz'};
+
+function show(name){
+  Object.values(sectionMap).forEach(id=>document.getElementById(id).classList.remove('active'));
+  Object.values(navMap).forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(sectionMap[name]).classList.add('active');
+  document.getElementById(navMap[name]).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+  const m=document.getElementById('mnav'),b=document.getElementById('hbg');
+  const open=m.classList.toggle('open');
+  b.textContent=open?'✕':'☰';
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+renderScope();
+renderMeds();
+renderQuiz();
+</script>
+</body>
+</html>
